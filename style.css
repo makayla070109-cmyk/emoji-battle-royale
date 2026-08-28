@@ -1,0 +1,320 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    overflow: hidden;
+    background: #1a1a2e;
+    color: white;
+}
+
+#gameContainer {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+#gameCanvas {
+    border: 3px solid #00d4ff;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+}
+
+/* UI Elements */
+#ui {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    font-size: 18px;
+    font-weight: bold;
+    z-index: 10;
+    pointer-events: none;
+}
+
+#ui > div {
+    pointer-events: auto;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 10px 15px;
+    border-radius: 8px;
+    border: 2px solid #00d4ff;
+    margin: 5px;
+}
+
+/* Health Bar */
+#healthBar {
+    width: 300px;
+    height: 40px;
+    background: rgba(0, 0, 0, 0.8);
+    border: 3px solid #ff006e;
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+}
+
+#healthFill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #ff006e, #fb5607);
+    transition: width 0.2s;
+}
+
+#healthText {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-weight: bold;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+/* Menus */
+.menu {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(26, 26, 46, 0.95);
+    border: 3px solid #00d4ff;
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+    z-index: 100;
+    box-shadow: 0 0 40px rgba(0, 212, 255, 0.3);
+}
+
+.menu h1 {
+    font-size: 48px;
+    margin-bottom: 30px;
+    color: #00d4ff;
+    text-shadow: 0 0 10px #00d4ff;
+}
+
+.menu button {
+    display: block;
+    width: 200px;
+    padding: 15px;
+    margin: 15px auto;
+    font-size: 18px;
+    font-weight: bold;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border: 2px solid #00d4ff;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.menu button:hover {
+    background: linear-gradient(135deg, #764ba2, #667eea);
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+    transform: scale(1.05);
+}
+
+.menu button:active {
+    transform: scale(0.95);
+}
+
+/* Skin Selector */
+#skinSelector {
+    position: relative;
+}
+
+#skinBtn {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border: 2px solid #00d4ff;
+    color: white;
+    padding: 10px 20px;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    width: auto;
+    margin: 0;
+}
+
+#skinBtn:hover {
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.5);
+}
+
+#skinMenu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: rgba(26, 26, 46, 0.95);
+    border: 2px solid #00d4ff;
+    border-radius: 8px;
+    max-height: 400px;
+    overflow-y: auto;
+    width: 250px;
+    margin-top: 5px;
+    z-index: 1000;
+}
+
+#skinMenu.hidden {
+    display: none;
+}
+
+.skinOption {
+    padding: 12px 15px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-bottom: 1px solid rgba(0, 212, 255, 0.3);
+    font-size: 16px;
+}
+
+.skinOption:hover {
+    background: rgba(0, 212, 255, 0.2);
+    transform: translateX(5px);
+}
+
+.skinOption:active {
+    background: rgba(0, 212, 255, 0.4);
+}
+
+/* Mobile Controls */
+#mobileControls {
+    position: absolute;
+    bottom: 20px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 20px;
+    z-index: 50;
+    pointer-events: auto;
+}
+
+#mobileControls.hidden {
+    display: none;
+}
+
+#dPad, #actionButtons {
+    display: grid;
+    gap: 10px;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 15px;
+    border-radius: 10px;
+    border: 2px solid #00d4ff;
+}
+
+#dPad {
+    grid-template-columns: repeat(3, 60px);
+    grid-template-rows: repeat(3, 60px);
+}
+
+#upBtn { grid-column: 2; grid-row: 1; }
+#leftBtn { grid-column: 1; grid-row: 2; }
+#downBtn { grid-column: 2; grid-row: 3; }
+#rightBtn { grid-column: 3; grid-row: 2; }
+
+.dpadBtn, .actionBtn {
+    width: 60px;
+    height: 60px;
+    font-size: 24px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border: 2px solid #00d4ff;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.1s;
+}
+
+.dpadBtn:active, .actionBtn:active {
+    background: linear-gradient(135deg, #764ba2, #667eea);
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.7);
+    transform: scale(0.95);
+}
+
+#actionButtons {
+    grid-template-columns: repeat(3, 80px);
+    gap: 15px;
+}
+
+.actionBtn {
+    width: 80px;
+    height: 60px;
+    font-size: 12px;
+    font-weight: bold;
+    text-align: center;
+    line-height: 1.2;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    #ui {
+        flex-direction: column;
+        top: 10px;
+        left: 10px;
+        right: 10px;
+    }
+
+    #ui > div {
+        font-size: 14px;
+        padding: 8px 12px;
+        margin: 3px;
+    }
+
+    .menu {
+        width: 90%;
+        padding: 20px;
+    }
+
+    .menu h1 {
+        font-size: 32px;
+    }
+
+    .menu button {
+        width: 150px;
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    #mobileControls {
+        display: flex !important;
+    }
+
+    #dPad {
+        grid-template-columns: repeat(3, 50px);
+        grid-template-rows: repeat(3, 50px);
+    }
+
+    .dpadBtn {
+        width: 50px;
+        height: 50px;
+    }
+
+    .actionBtn {
+        width: 70px;
+        height: 50px;
+        font-size: 11px;
+    }
+}
+
+/* Scrollbar Styling */
+#skinMenu::-webkit-scrollbar {
+    width: 8px;
+}
+
+#skinMenu::-webkit-scrollbar-track {
+    background: rgba(0, 212, 255, 0.1);
+    border-radius: 4px;
+}
+
+#skinMenu::-webkit-scrollbar-thumb {
+    background: #00d4ff;
+    border-radius: 4px;
+}
+
+#skinMenu::-webkit-scrollbar-thumb:hover {
+    background: #00ff88;
+}

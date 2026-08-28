@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emoji Battle Royale</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="gameContainer">
+        <canvas id="gameCanvas"></canvas>
+        <div id="ui">
+            <div id="healthBar">
+                <div id="healthFill"></div>
+                <span id="healthText">100/100</span>
+            </div>
+            <div id="ammoCounter">Ammo: <span id="ammoCount">30</span>/120</div>
+            <div id="buildingMode">Building Mode: <span id="buildMode">OFF</span></div>
+            <div id="skinSelector">
+                <button id="skinBtn">Skins</button>
+                <div id="skinMenu" class="hidden">
+                    <!-- Face & Smile Emojis -->
+                    <div class="skinOption" data-skin="grinning">😀 Grinning</div>
+                    <div class="skinOption" data-skin="beaming">😁 Beaming</div>
+                    <div class="skinOption" data-skin="joy">😂 Joy</div>
+                    <div class="skinOption" data-skin="smiley">😃 Smiley</div>
+                    <div class="skinOption" data-skin="sweatSmile">😄 Sweat Smile</div>
+                    <div class="skinOption" data-skin="laughing">😆 Laughing</div>
+                    <div class="skinOption" data-skin="innocent">😇 Innocent</div>
+                    <div class="skinOption" data-skin="smiling">😊 Smiling</div>
+                    <div class="skinOption" data-skin="heartEyes">😍 Heart Eyes</div>
+                    <div class="skinOption" data-skin="kissing">😘 Kissing</div>
+                    <div class="skinOption" data-skin="smile">🙂 Smile</div>
+                    <div class="skinOption" data-skin="smirk">😏 Smirk</div>
+                    <div class="skinOption" data-skin="unamused">😑 Unamused</div>
+                    <div class="skinOption" data-skin="rolling">🙄 Rolling Eyes</div>
+                    <div class="skinOption" data-skin="thinking">🤔 Thinking</div>
+                    <div class="skinOption" data-skin="neutral">😐 Neutral</div>
+                    <div class="skinOption" data-skin="nerd">🤓 Nerd</div>
+                    <div class="skinOption" data-skin="sunglasses">😎 Sunglasses</div>
+                    <div class="skinOption" data-skin="cool">🤨 Cool</div>
+                    <div class="skinOption" data-skin="wink">😉 Wink</div>
+                    <div class="skinOption" data-skin="blush">😊 Blush</div>
+                    <div class="skinOption" data-skin="relaxed">☺️ Relaxed</div>
+                    <div class="skinOption" data-skin="yum">😋 Yum</div>
+                    <div class="skinOption" data-skin="relieved">😌 Relieved</div>
+                    <div class="skinOption" data-skin="pensive">😔 Pensive</div>
+                    <div class="skinOption" data-skin="confused">😕 Confused</div>
+                    <div class="skinOption" data-skin="stuck">🤐 Stuck Tongue</div>
+                    <div class="skinOption" data-skin="money">🤑 Money Face</div>
+                    <div class="skinOption" data-skin="cowboy">🤠 Cowboy</div>
+                    <div class="skinOption" data-skin="halo">😇 Halo</div>
+                    <!-- Character Skins -->
+                    <div class="skinOption" data-skin="warrior">⚔️ Warrior</div>
+                    <div class="skinOption" data-skin="ninja">🥷 Ninja</div>
+                    <div class="skinOption" data-skin="robot">🤖 Robot</div>
+                    <div class="skinOption" data-skin="alien">👽 Alien</div>
+                    <div class="skinOption" data-skin="zombie">🧟 Zombie</div>
+                    <div class="skinOption" data-skin="pirate">🏴‍☠️ Pirate</div>
+                    <div class="skinOption" data-skin="ghost">👻 Ghost</div>
+                    <div class="skinOption" data-skin="vampire">🧛 Vampire</div>
+                    <div class="skinOption" data-skin="cop">👮 Cop</div>
+                    <div class="skinOption" data-skin="demon">👿 Demon</div>
+                </div>
+            </div>
+            <div id="vehicleIndicator">Vehicle: None</div>
+            <div id="playersAlive">Players Alive: <span id="playerCount">99</span></div>
+        </div>
+        <div id="mainMenu" class="menu">
+            <h1>🎮 EMOJI BATTLE ROYALE</h1>
+            <button id="playBtn">PLAY</button>
+            <button id="settingsBtn">SETTINGS</button>
+            <button id="creditsBtn">CREDITS</button>
+        </div>
+        <div id="gameOverScreen" class="menu hidden">
+            <h1 id="gameOverText">GAME OVER</h1>
+            <p id="gameOverStats"></p>
+            <button id="restartBtn">PLAY AGAIN</button>
+        </div>
+    </div>
+
+    <!-- Touch Controls for Mobile/Xbox -->
+    <div id="mobileControls" class="hidden">
+        <div id="dPad">
+            <button id="upBtn" class="dpadBtn">▲</button>
+            <button id="downBtn" class="dpadBtn">▼</button>
+            <button id="leftBtn" class="dpadBtn">◄</button>
+            <button id="rightBtn" class="dpadBtn">►</button>
+        </div>
+        <div id="actionButtons">
+            <button id="jumpBtn" class="actionBtn">JUMP</button>
+            <button id="shootBtn" class="actionBtn">SHOOT</button>
+            <button id="buildBtn" class="actionBtn">BUILD</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
